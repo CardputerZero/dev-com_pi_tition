@@ -99,10 +99,14 @@ async function gallery(){
     }
     status.textContent=failed?msg('failed'):grid.childElementCount?'':msg('empty');
   };
-  render();addEventListener('hashchange',render);
   const key='pi-gallery-position';
   const pos=JSON.parse(sessionStorage.getItem(key)||'null');
-  if(pos && pos.hash===hash() && Date.now()-pos.at<3600000)scrollTo(0,pos.y);
+  const recent=pos && Date.now()-pos.at<3600000;
+  if(recent && !hash() && ['apps','projects'].includes(pos.hash)){
+    history.replaceState(null,'','#'+pos.hash);
+  }
+  render();addEventListener('hashchange',render);
+  if(recent && pos.hash===hash())scrollTo(0,pos.y);
   sessionStorage.removeItem(key);
   grid.onclick=e=>{
     if(e.target.closest('a'))sessionStorage.setItem(key,JSON.stringify({hash:hash(),y:scrollY,at:Date.now()}));

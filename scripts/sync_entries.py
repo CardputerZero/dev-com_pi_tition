@@ -1,4 +1,4 @@
-"""Never persist form responses. Fetch only specified columns, check headers before reading rows."""
+"""Never persist form responses. Fetch only public and moderation columns, check headers before reading rows."""
 import os,json,re
 from google.oauth2.service_account import Credentials
 from google.auth.transport.requests import AuthorizedSession
@@ -35,10 +35,14 @@ def fetch():
           scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"])
         with AuthorizedSession(auth) as session:
             resp=session.get("https://sheets.googleapis.com/v4/spreadsheets/"+os.environ["SHEET_ID"]+"/values:batchGet",
-              params={"ranges":["Apps!D:D","Projects!B:B","Projects!D:Q"]},timeout=30)
+              params={"ranges":["Apps!D:D","Projects!B:B","Projects!D:N","Projects!P:P"]},timeout=30)
             resp.raise_for_status()
-            apps, authors, fields = [r["values"] for r in resp.json()["valueRanges"]]
-            projects=[(authors[i] or [""])[:1]+r for i,r in enumerate(fields)]
+            apps, authors, fields, overrides = [r["values"] for r in resp.json()["valueRanges"]]
+            projects=[]
+            for i, row in enumerate(fields):
+                # Sheets omits empty trailing cells. Preserve column positions, including overrides.
+                override = overrides[i] if i<len(overrides) else []
+                projects.append((authors[i] or [""])[:1] + (row+[""]*11)[:11] + (override or [""])[:1])
         return public_data(apps, projects)
     except Exception:
         raise SystemExit("Private sheet unavailable or schema invalid. Keeping previous deployment.") from None
