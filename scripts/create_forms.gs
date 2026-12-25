@@ -1,7 +1,50 @@
 // Run once in a spreadsheet-bound Apps Script project on the private test spreadsheet.
 // Both forms start unpublished. Never grant public access to the spreadsheet.
+// Requires the advanced Drive service (v3). Read every page including responder grants.
+function permissionsForTest_(fileId) {
+  let pageToken;
+  const grants = [];
+  do {
+    const page = Drive.Permissions.list(fileId, {
+      includePermissionsForView:'published', pageToken:pageToken,
+      fields:'nextPageToken,permissions(id,type,role,view,emailAddress)'
+    });
+    grants.push(...(page.permissions || []));
+    pageToken = page.nextPageToken;
+  } while (pageToken);
+  return grants;
+}
+
+function assertTestOwner_(grants, email) {
+  const mine = g => g.type === 'user' && (g.emailAddress || '').toLowerCase() === email;
+  if (!email || !grants.some(g => mine(g) && g.role === 'owner') || !grants.every(mine)) {
+    throw Error('The private test owner must be the only account with access.');
+  }
+}
+
+function restrictNewTestForm_(form, email) {
+  if (!form.supportsAdvancedResponderPermissions() || form.isPublished()) {
+    throw Error('Expected a new unpublished form with granular respondent controls.');
+  }
+  // Only touch the form just created here. Never change sharing on an existing file.
+  const id = form.getId();
+  for (const g of permissionsForTest_(id)) {
+    if (g.view === 'published' && g.role === 'reader' &&
+        (g.type !== 'user' || (g.emailAddress || '').toLowerCase() !== email)) {
+      Drive.Permissions.remove(id, g.id);
+    }
+  }
+  // The owner already has responder access. Avoid sending invitations.
+  assertTestOwner_(permissionsForTest_(id), email);
+}
+
 function setupCompetition() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
+  const email = (PropertiesService.getScriptProperties().getProperty('TEST_RESPONDER') || '').trim().toLowerCase();
+  if (!email || email !== Session.getEffectiveUser().getEmail().toLowerCase()) {
+    throw Error('Set private TEST_RESPONDER to the designated test owner and run as that account.');
+  }
+  assertTestOwner_(permissionsForTest_(book.getId()), email);
   const props = PropertiesService.getDocumentProperties();
   const url = 'https://cardputer.cc/dev-com_pi_tition/';
   const title = 'CardputerZero Dev Com"π"tition';
@@ -12,10 +55,14 @@ function setupCompetition() {
   dashboard.setColumnWidths(2,2,440);
   function create(track, row) {
     const existing = props.getProperty(track);
-    if (existing && book.getSheetByName(track)) return;
+    if (existing && book.getSheetByName(track)) {
+      assertTestOwner_(permissionsForTest_(existing), email);
+      return;
+    }
     if (existing || book.getSheetByName(track)) throw Error('Check existing '+track+' before retrying.');
     const form = FormApp.create('[TEST] '+title+' · '+track, false);
     props.setProperty(track,form.getId());
+    restrictNewTestForm_(form,email);
     dashboard.getRange(row,1,1,3).setValues([[track,form.getEditUrl(),form.getPublishedUrl()]]);
     form.setCollectEmail(false).setAllowResponseEdits(false).setPublishingSummary(false)
       .setShowLinkToRespondAgain(false).setShuffleQuestions(false)
