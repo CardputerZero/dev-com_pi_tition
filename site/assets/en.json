@@ -1,0 +1,69 @@
+{
+  "categories": {
+    "System Tools": "System Tools",
+    "Development": "Development",
+    "Hardware & IoT": "Hardware & IoT",
+    "Security": "Security",
+    "Radio & Comms": "Radio & Comms",
+    "AI": "AI",
+    "Creative & Office": "Creative & Office",
+    "Media": "Media",
+    "Games": "Games",
+    "Emulators": "Emulators",
+    "Education": "Education",
+    "Lifestyle": "Lifestyle",
+    "Other": "Other"
+  },
+  "permissions": {
+    "camera": "Camera",
+    "microphone": "Microphone",
+    "imu": "IMU",
+    "network": "Network",
+    "additional_hardware": "External hardware",
+    "background_service": "Background operation",
+    "external_display": "External display"
+  },
+  "fields": {
+    "author": "Author",
+    "download": "Download URL",
+    "license": "License",
+    "updated": "Updated",
+    "uuid": "UUID",
+    "version": "Version",
+    "website": "Author Website",
+    "package": "Package",
+    "size": "Package size",
+    "sourceRepo": "Source repository",
+    "shareCode": "Share code"
+  },
+  "detail": {
+    "about": "About",
+    "comments": "Comments and feedback",
+    "commentsWrite": "Write a comment",
+    "commentsCollapse": "Hide editor",
+    "commentsLoading": "Connecting to GitHub comments…",
+    "commentsSlow": "Comments are temporarily unavailable. Please retry.",
+    "commentsRetry": "Reload comments",
+    "install": "Install information",
+    "installLead": "Enter the share code in the device Store to find this app. Review permissions and requirements before installing.",
+    "permissions": "Permissions and requirements",
+    "risks": "Risk notes",
+    "screenshots": "Screenshots",
+    "noRequirements": "None of these permissions or capabilities are declared as required.",
+    "undeclared": "Not declared",
+    "noScreenshots": "No screenshots available",
+    "screenshotAlt": "{title} screenshot {number}",
+    "notProvided": "Not provided",
+    "noDownload": "No download URL is available.",
+    "technicalInfo": "Technical information",
+    "copyChecksum": "Copy {algorithm} checksum"
+  },
+  "filters": {
+    "any": "Any",
+    "categories": "Categories",
+    "clear": "Clear",
+    "open": "Filters",
+    "permissions": "Permissions and capabilities",
+    "title": "Filters"
+  }
+}

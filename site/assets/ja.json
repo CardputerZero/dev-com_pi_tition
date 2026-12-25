@@ -1,0 +1,69 @@
+{
+  "categories": {
+    "System Tools": "システム",
+    "Development": "開発",
+    "Hardware & IoT": "ハードウェア・IoT",
+    "Security": "セキュリティ",
+    "Radio & Comms": "無線通信",
+    "AI": "人工知能",
+    "Creative & Office": "制作・オフィス",
+    "Media": "メディア",
+    "Games": "ゲーム",
+    "Emulators": "エミュレーター",
+    "Education": "学習・教育",
+    "Lifestyle": "日常生活",
+    "Other": "その他"
+  },
+  "permissions": {
+    "camera": "カメラ",
+    "microphone": "マイク",
+    "imu": "IMU",
+    "network": "ネットワーク",
+    "additional_hardware": "外部ハードウェア",
+    "background_service": "バックグラウンド実行",
+    "external_display": "外部ディスプレイ"
+  },
+  "fields": {
+    "author": "作者",
+    "download": "ダウンロード URL",
+    "license": "ライセンス",
+    "updated": "更新日",
+    "uuid": "UUID",
+    "version": "バージョン",
+    "website": "作者サイト",
+    "package": "パッケージ名",
+    "size": "パッケージサイズ",
+    "sourceRepo": "ソースリポジトリ",
+    "shareCode": "共有コード"
+  },
+  "detail": {
+    "about": "概要",
+    "comments": "コメントとフィードバック",
+    "commentsWrite": "コメントを書く",
+    "commentsCollapse": "入力欄を閉じる",
+    "commentsLoading": "GitHub のコメントに接続しています…",
+    "commentsSlow": "コメントを読み込めません。再読み込みしてください。",
+    "commentsRetry": "コメントを再読み込み",
+    "install": "インストール情報",
+    "installLead": "デバイスの Store に共有コードを入力してアプリを検索してください。インストール前に権限と実行要件を確認してください。",
+    "permissions": "権限と実行要件",
+    "risks": "リスク情報",
+    "screenshots": "スクリーンショット",
+    "noRequirements": "上記の権限や機能は、いずれも必要と宣言されていません。",
+    "undeclared": "未申告",
+    "noScreenshots": "スクリーンショットはありません",
+    "screenshotAlt": "{title} スクリーンショット {number}",
+    "notProvided": "未提供",
+    "noDownload": "ダウンロード URL は提供されていません。",
+    "technicalInfo": "技術情報",
+    "copyChecksum": "{algorithm} チェックサムをコピー"
+  },
+  "filters": {
+    "any": "すべて",
+    "categories": "カテゴリ",
+    "clear": "クリア",
+    "open": "フィルタ",
+    "permissions": "権限とデバイス機能",
+    "title": "フィルタ"
+  }
+}

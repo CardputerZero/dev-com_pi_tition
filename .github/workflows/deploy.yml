@@ -1,0 +1,68 @@
+name: Build and sync competition
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: competition-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Build public files
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SHEETS_READER: ${{ secrets.SHEETS_READER }}
+          APP_FORM_URL: ${{ vars.APP_FORM_URL }}
+          PROJECT_FORM_URL: ${{ vars.PROJECT_FORM_URL }}
+        run: |
+          if [[ -n "$SHEET_ID$SHEETS_READER$APP_FORM_URL$PROJECT_FORM_URL" ]]; then
+            test -n "$SHEET_ID" && test -n "$SHEETS_READER" && test -n "$APP_FORM_URL" && test -n "$PROJECT_FORM_URL" || exit 1
+          fi
+          python scripts/build.py
+      - id: check
+        run: |
+          cd dist
+          sum=$(find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          echo "$sum" > revision.txt
+          previous=$(curl --max-time 12 -fsS "https://cardputer.cc/dev-com_pi_tition/revision.txt?v=$GITHUB_RUN_ID" || true)
+          if [[ "$sum" == "$previous" && "$GITHUB_EVENT_NAME" == schedule ]]; then
+            echo changed=false >> "$GITHUB_OUTPUT"
+          else
+            echo changed=true >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.changed == 'true'
+        with:
+          path: dist
+  deploy:
+    if: needs.build.outputs.changed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4

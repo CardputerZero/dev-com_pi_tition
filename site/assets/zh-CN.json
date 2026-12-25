@@ -1,0 +1,69 @@
+{
+  "categories": {
+    "System Tools": "系统工具",
+    "Development": "编程开发",
+    "Hardware & IoT": "硬件物联",
+    "Security": "安全测试",
+    "Radio & Comms": "无线通信",
+    "AI": "人工智能",
+    "Creative & Office": "创作办公",
+    "Media": "影音媒体",
+    "Games": "游戏娱乐",
+    "Emulators": "模拟器",
+    "Education": "学习教育",
+    "Lifestyle": "日常生活",
+    "Other": "其他"
+  },
+  "permissions": {
+    "camera": "摄像头",
+    "microphone": "麦克风",
+    "imu": "IMU",
+    "network": "网络",
+    "additional_hardware": "外部硬件",
+    "background_service": "后台运行",
+    "external_display": "外接显示器"
+  },
+  "fields": {
+    "author": "作者",
+    "download": "下载地址",
+    "license": "许可证",
+    "updated": "更新时间",
+    "uuid": "UUID",
+    "version": "版本",
+    "website": "作者网站",
+    "package": "包名",
+    "size": "安装包大小",
+    "sourceRepo": "源码仓库",
+    "shareCode": "分享码"
+  },
+  "detail": {
+    "about": "介绍",
+    "comments": "评论与反馈",
+    "commentsWrite": "写评论",
+    "commentsCollapse": "收起输入框",
+    "commentsLoading": "正在连接 GitHub 评论区…",
+    "commentsSlow": "评论暂时无法加载，请重试。",
+    "commentsRetry": "重新加载评论",
+    "install": "安装信息",
+    "installLead": "在真机 Store 中输入分享码查找应用。安装前请查看权限和运行要求。",
+    "permissions": "权限和运行要求",
+    "risks": "风险提示",
+    "screenshots": "截图",
+    "noRequirements": "未声明需要上述权限或能力。",
+    "undeclared": "未声明",
+    "noScreenshots": "暂无截图",
+    "screenshotAlt": "{title} 截图 {number}",
+    "notProvided": "未提供",
+    "noDownload": "暂未提供下载地址。",
+    "technicalInfo": "技术信息",
+    "copyChecksum": "复制 {algorithm} 校验值"
+  },
+  "filters": {
+    "any": "不限",
+    "categories": "分类",
+    "clear": "清除",
+    "open": "筛选",
+    "permissions": "权限和设备能力",
+    "title": "筛选"
+  }
+}

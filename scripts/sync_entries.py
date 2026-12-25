@@ -1,0 +1,45 @@
+"""Never persist form responses. Fetch only specified columns, check headers before reading rows."""
+import os,json,re
+from google.oauth2.service_account import Credentials
+from google.auth.transport.requests import AuthorizedSession
+
+def extract(rows, columns):
+    if not rows or any(h not in rows[0] or rows[0].count(h)!=1 for h in columns.values()):
+        raise ValueError("Sheet headers do not match")
+    idx = {k:rows[0].index(h) for k,h in columns.items()}
+    for row in rows[1:]:
+        yield {k:str(row[n]).strip() if n<len(row) else "" for k,n in idx.items()}
+
+def public_data(apps, projects):
+    names = set()
+    for row in extract(apps,{"package":"Package Name"}):
+        name = row["package"].lower()
+        if re.fullmatch(r'[a-z0-9][a-z0-9+.-]{1,127}',name):
+            names.add(name)
+    fields = dict(name="Project Name", author="Author / Team Name", github="GitHub Username",
+                  slug="Project Slug",category="Project Category",link="Project Link",
+                  summary="Short Description", cover="Cover Image URL",
+                  description="Project Description (Markdown)",video="Demo Video URL",
+                  status="status", override="slug_override")
+    approved=[]
+    for p in extract(projects,fields):
+        if p.pop("status")!="approved":
+            continue
+        p["slug"]=p.pop("override") or p["slug"]
+        approved.append(p)
+    return sorted(names),approved
+
+def fetch():
+    try:
+        auth=Credentials.from_service_account_info(json.loads(os.environ["SHEETS_READER"]),
+          scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"])
+        with AuthorizedSession(auth) as session:
+            resp=session.get("https://sheets.googleapis.com/v4/spreadsheets/"+os.environ["SHEET_ID"]+"/values:batchGet",
+              params={"ranges":["Apps!D:D","Projects!B:B","Projects!D:Q"]},timeout=30)
+            resp.raise_for_status()
+            apps, authors, fields = [r["values"] for r in resp.json()["valueRanges"]]
+            projects=[(authors[i] or [""])[:1]+r for i,r in enumerate(fields)]
+        return public_data(apps, projects)
+    except Exception:
+        raise SystemExit("Private sheet unavailable or schema invalid. Keeping previous deployment.") from None
+

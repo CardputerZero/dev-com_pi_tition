@@ -1,0 +1,226 @@
+/* CardputerZero Store · ee589d84 */
+[data-theme="zero-hacker"] {
+  --color-canvas: #020403;
+  --color-surface: #07100c;
+  --color-surface-raised: #0b1711;
+  --color-surface-hover: #102219;
+  --color-border: #163424;
+  --color-border-strong: #2d6b48;
+  --color-text: #d8f3df;
+  --color-text-muted: #88a894;
+  --color-text-faint: #5f7a68;
+  --color-accent: #32e875;
+  --color-accent-soft: #123b24;
+  --color-accent-strong: #8cffb4;
+  --color-warning: #f0c45c;
+  --color-danger: #ff5f66;
+  --color-info: #64d2ff;
+  --color-approved: #32e875;
+  --color-pending: #f0c45c;
+  --color-rejected: #ff5f66;
+  --shadow-focus: 0 0 0 2px rgba(50, 232, 117, 0.42);
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.app-card {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: rgba(11, 23, 17, 0.92);
+}
+
+.app-card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-hover);
+}
+
+.app-card-link {
+  display: grid;
+  grid-template-rows: 72px auto minmax(48px, auto) auto auto;
+  align-content: start;
+  gap: 16px;
+  min-height: 100%;
+  padding: 16px;
+}
+
+.app-card-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.app-icon {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-canvas);
+  object-fit: cover;
+}
+
+.app-title-block {
+  min-width: 0;
+}
+
+.app-title-block h3,
+.app-author,
+.app-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.app-title-block h3 {
+  -webkit-line-clamp: 1;
+  line-height: 24px;
+}
+
+.app-author {
+  margin: 4px 0 0;
+  -webkit-line-clamp: 1;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.app-package-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 4px 16px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.app-package-field {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.card-meta-label {
+  line-height: 16px;
+}
+
+.card-meta-value {
+  color: var(--color-text);
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.app-taxonomy {
+  display: contents;
+}
+
+.app-tag-group {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.card-group-label,
+.card-permissions-empty {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.card-group-label {
+  font-weight: 600;
+}
+
+.app-summary {
+  min-height: 48px;
+  margin: 0;
+  -webkit-line-clamp: 2;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+/* Each row of cards shares five content tracks, without clipping longer tags. */
+@supports (grid-template-rows: subgrid) {
+  .apps-page .app-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+
+  .apps-page .app-card-link {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+
+  .home-page .app-card,
+  .home-page .app-card-link {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: rgba(2, 4, 3, 0.45);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.badge.approved,
+.badge.open-source {
+  border-color: rgba(50, 232, 117, 0.5);
+  color: var(--color-approved);
+}
+
+.badge.ci-passed,
+.badge.info {
+  border-color: rgba(100, 210, 255, 0.5);
+  color: var(--color-info);
+}
+
+.badge.category {
+  border-color: rgba(100, 210, 255, 0.5);
+  background: rgba(100, 210, 255, 0.08);
+  color: var(--color-info);
+}
+
+.badge.capability {
+  border-color: rgba(202, 174, 255, 0.5);
+  background: rgba(202, 174, 255, 0.08);
+  color: #d7c4ff;
+}
+
+.app-categories .badge,
+.app-signals .badge {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 24px;
+  padding: 3px 8px;
+  line-height: 16px;
+}
