@@ -47,3 +47,27 @@ def fetch():
     except Exception:
         raise SystemExit("Private sheet unavailable or schema invalid. Keeping previous deployment.") from None
 
+def fetch_gallery():
+    """Only send the credential to the configured Google Apps Script deployment."""
+    import requests
+    from urllib.parse import urlsplit
+    try:
+        url = os.environ["GALLERY_WEB_APP"]
+        if not re.fullmatch(r"https://script\.google\.com/macros/s/[\w-]{20,256}/exec", url, re.ASCII):
+            raise ValueError()
+        response = requests.post(url, data=os.environ["GALLERY_CREDENTIAL"].encode("ascii"),
+            headers={"Content-Type":"text/plain; charset=utf-8"}, allow_redirects=False, timeout=40)
+        if response.status_code in (302,303):
+            target = response.headers["Location"]
+            parsed = urlsplit(target)
+            if (parsed.scheme, parsed.netloc) != ("https","script.googleusercontent.com"):
+                raise ValueError()
+            response = requests.get(target, allow_redirects=False, timeout=40)
+        if response.status_code != 200:
+            raise ValueError()
+        data = response.json()
+        if data["version"] != 1:
+            raise ValueError()
+        return public_data(data["apps"], data["projects"])
+    except Exception:
+        raise SystemExit("Gallery reader unavailable or schema invalid. Keeping previous deployment.") from None
