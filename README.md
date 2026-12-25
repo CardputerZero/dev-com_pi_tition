@@ -26,3 +26,9 @@ Only dist is deployed. The Store card layout comes from CardputerZero/cardputerz
 5. Pushes to main and manual dispatches build the site. The scheduled run at minute 17 every two hours skips unchanged content. If fetching or validation fails, the previous Pages deployment stays live. The empty data files are for preview without credentials only.
 
 Publishing a static site makes all deployed files public. Never put raw responses in this repository. The site does not track eligibility, ownership or download rankings.
+
+## Owner-only form preview
+
+Private links on the Setup sheet select an approved pair of Google Forms. The preview passes responder IDs in the fragment only, strips them from the address bar, and checks the pair against a public SHA-256 fingerprint before loading either form. Reloading returns to the normal site. The fingerprint prevents substitution of arbitrary forms. Access control is enforced by Google, so keep both forms restricted to the owner.
+
+Keep APP_FORM_URL and PROJECT_FORM_URL unset during private testing. They are public launch settings. SHEET_ID and SHEETS_READER can be configured independently as a pair. Enabling synchronization publishes all matching registered apps and approved projects to the public gallery, including any test records. Use a clean set of rows before enabling.

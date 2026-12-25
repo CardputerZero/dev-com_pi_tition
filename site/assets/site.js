@@ -49,6 +49,18 @@ if(page==='home'){
   addEventListener('scroll',update,{passive:true});
 }
 if(page==='submit'){
+  // Only use a validated pair of test forms in a single private preview tab.
+  const [initial, pair] = hash().split('?test=');
+  const formsReady = (async () => {
+    if(pair && ['app','project'].includes(initial)){
+      history.replaceState(null, '', '#'+initial);
+      const {testForms} = await import('./test-forms.js');
+      const forms = await testForms(pair);
+      if(!forms)throw Error('Unknown test form');
+      return {...forms, test:true};
+    }
+    return get('forms.json');
+  })();
   const show=()=>{
     tabs(hash());
     for(const pane of $$('.entry')){
@@ -57,12 +69,14 @@ if(page==='submit'){
       pane.dataset.loaded='true';
       const note=document.createElement('p');
       note.className='note';note.role='status';note.textContent=msg('loading');pane.append(note);
-      get('forms.json').then(forms=>{
+      formsReady.then(forms=>{
         if(!forms[pane.id]){note.textContent=msg('closed');return}
         const a=document.createElement('a'),frame=document.createElement('iframe');
         a.href=forms[pane.id];a.target='_blank';a.rel='noopener';a.textContent=msg('open');
         frame.src=a.href+'?embedded=true';frame.title=pane.querySelector('h2').textContent;
-        note.remove();pane.append(a,frame);
+        if(forms.test)note.textContent=msg('privateTest');
+        else note.remove();
+        pane.append(a,frame);
       }).catch(()=>note.textContent=msg('failed'));
     }
   };

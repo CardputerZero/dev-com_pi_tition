@@ -26,6 +26,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests
+      - run: node tests/test_form_access.cjs && node tests/test_preview.mjs
       - name: Build public files
         env:
           SHEET_ID: ${{ secrets.SHEET_ID }}
@@ -33,8 +34,11 @@ jobs:
           APP_FORM_URL: ${{ vars.APP_FORM_URL }}
           PROJECT_FORM_URL: ${{ vars.PROJECT_FORM_URL }}
         run: |
-          if [[ -n "$SHEET_ID$SHEETS_READER$APP_FORM_URL$PROJECT_FORM_URL" ]]; then
-            test -n "$SHEET_ID" && test -n "$SHEETS_READER" && test -n "$APP_FORM_URL" && test -n "$PROJECT_FORM_URL" || exit 1
+          if [[ -n "$SHEET_ID$SHEETS_READER" ]]; then
+            test -n "$SHEET_ID" && test -n "$SHEETS_READER" || exit 1
+          fi
+          if [[ -n "$APP_FORM_URL$PROJECT_FORM_URL" ]]; then
+            test -n "$APP_FORM_URL" && test -n "$PROJECT_FORM_URL" && test -n "$SHEET_ID" || exit 1
           fi
           python scripts/build.py
       - id: check

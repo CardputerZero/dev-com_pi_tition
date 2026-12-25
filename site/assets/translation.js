@@ -1,4 +1,5 @@
 const strings={
+  privateTest:['仅限指定账号试填，请使用测试数据。如无法加载，请在新窗口打开问卷。','Private test. Use sample data and sign in with the designated account. If the form is blocked, open it in a new window.','指定アカウント専用です。テストデータをお使いください。表示されない場合は別のウィンドウで開いてください。'],
   loading:['正在加载…','Loading…','読み込み中…'],
   empty:['还没有公开的参赛作品。','No entries have been published yet.','公開中の作品はまだありません。'],
   failed:['部分数据暂时无法加载，请刷新重试。','Some data is unavailable. Please refresh.','一部のデータを取得できません。再読み込みしてください。'],
